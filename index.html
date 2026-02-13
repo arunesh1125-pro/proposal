@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sandhiya-வுக்காக மட்டும் 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Nunito:wght@300;400;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════════════════
+   ROOT
+══════════════════════════════════════════ */
+:root{
+  --rose:#e8516e;
+  --rose2:#f7829a;
+  --rosedark:#c03050;
+  --blush:#fce8ed;
+  --petal:#fff5f8;
+  --deep:#1a0812;
+  --ink:#3d1525;
+  --gold:#f0c060;
+  --gold2:#e8993a;
+  --cream:#fffbf9;
+  --white:rgba(255,255,255,.94);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;width:100%;overflow:hidden;}
+
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--blush);
+}
+
+/* ══════════════════════════════════════════
+   FLOATING HEARTS — Bottom to Top
+══════════════════════════════════════════ */
+#hc{
+  position:fixed;inset:0;
+  pointer-events:none;z-index:9997;
+  overflow:hidden;
+}
+.fh{
+  position:absolute;
+  bottom:-50px;
+  opacity:0;
+  pointer-events:none;
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%  {transform:translateY(0) translateX(0) scale(.5) rotate(0deg);   opacity:0;}
+  6%  {opacity:1;}
+  50% {transform:translateY(-50vh) translateX(var(--dx)) scale(1.05) rotate(var(--r));}
+  92% {opacity:.55;}
+  100%{transform:translateY(-108vh) translateX(calc(var(--dx)*1.6)) scale(.3) rotate(calc(var(--r)*2));opacity:0;}
+}
+
+/* ══════════════════════════════════════════
+   PAGES
+══════════════════════════════════════════ */
+.page{
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:28px 20px 56px;
+  opacity:0;pointer-events:none;
+  transition:opacity .7s ease,transform .7s cubic-bezier(.4,0,.2,1);
+  transform:translateY(28px);
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  z-index:2;
+}
+.page.active{opacity:1;pointer-events:all;transform:translateY(0);z-index:10;}
+.page.out   {opacity:0;transform:translateY(-28px);pointer-events:none;}
+
+/* ══════════════════════════════════════════
+   PAGE 1 — PASSWORD
+══════════════════════════════════════════ */
+#p1{
+  background:linear-gradient(145deg,#ffd6e4 0%,#ffbdd0 45%,#ffa8bf 100%);
+}
+.lock-shell{text-align:center;width:100%;max-width:390px;}
+
+.lock-ico{
+  font-size:58px;display:block;margin-bottom:8px;
+  animation:hbeat 1.4s ease-in-out infinite;
+}
+@keyframes hbeat{
+  0%,100%{transform:scale(1);}
+  14%    {transform:scale(1.2);}
+  28%    {transform:scale(1.05);}
+  42%    {transform:scale(1.18);}
+}
+
+.lock-card{
+  background:var(--white);
+  backdrop-filter:blur(24px);
+  border-radius:26px;
+  padding:42px 34px;
+  box-shadow:0 24px 60px rgba(232,81,110,.22),0 0 0 1px rgba(255,255,255,.9);
+  animation:cardPop .85s cubic-bezier(.34,1.56,.64,1) .1s both;
+}
+@keyframes cardPop{
+  from{transform:scale(.68) translateY(40px);opacity:0;}
+  to  {transform:scale(1)   translateY(0);   opacity:1;}
+}
+.lock-card h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;color:var(--ink);margin-bottom:7px;
+}
+.lock-card .sub{color:#aaa;font-size:13.5px;margin-bottom:26px;line-height:1.6;}
+
+.pw-row{position:relative;margin-bottom:11px;}
+.pw-row input{
+  width:100%;padding:14px 46px 14px 17px;
+  border:2px solid #f0d0da;border-radius:13px;
+  font-size:15px;font-family:'Nunito',sans-serif;
+  background:var(--petal);color:var(--ink);
+  letter-spacing:3px;
+  transition:border-color .3s,box-shadow .3s;
+}
+.pw-row input::placeholder{letter-spacing:0;color:#ccc;}
+.pw-row input:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(232,81,110,.11);}
+.eyebtn{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;font-size:17px;
+  opacity:.45;transition:opacity .2s;
+}
+.eyebtn:hover{opacity:1;}
+.errtxt{
+  color:#c0304a;font-size:12.5px;
+  min-height:18px;margin-bottom:9px;text-align:left;
+}
+
+.btn-rose{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--rose) 0%,var(--rose2) 100%);
+  color:#fff;border:none;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;letter-spacing:.4px;
+  box-shadow:0 8px 22px rgba(232,81,110,.38);
+  transition:transform .2s,box-shadow .2s;
+  position:relative;overflow:hidden;
+}
+.btn-rose::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.28) 0%,transparent 55%);
+  pointer-events:none;
+}
+.btn-rose:hover {transform:translateY(-3px);box-shadow:0 14px 30px rgba(232,81,110,.5);}
+.btn-rose:active{transform:translateY(0);}
+
+/* ══════════════════════════════════════════
+   PAGE 2 — WELCOME
+══════════════════════════════════════════ */
+#p2{background:linear-gradient(155deg,#fff5f8 0%,#ffe4ec 55%,#ffd4e2 100%);}
+.welcome-shell{text-align:center;max-width:510px;}
+
+.hey-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(13px,4vw,17px);
+  font-weight:600;font-style:italic;
+  color:var(--rose2);letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:10px;
+  opacity:.85;
+}
+.hey-line{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,7.5vw,52px);
+  font-weight:700;color:var(--rose);
+  line-height:1.2;margin-bottom:18px;
+  animation:glow 2.4s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px rgba(232,81,110,.28);}
+  to  {text-shadow:0 0 32px rgba(232,81,110,.72),0 0 64px rgba(232,81,110,.28);}
+}
+.hey-Tamil{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(14px,3.5vw,18px);
+  font-style:italic;color:#b06070;
+  margin-bottom:22px;line-height:1.7;
+}
+.spark-row{
+  display:flex;justify-content:center;gap:14px;
+  margin-bottom:30px;font-size:22px;
+}
+.sp{display:inline-block;animation:sparkle 2.8s ease-in-out infinite;}
+.sp:nth-child(2){animation-delay:.5s;animation-direction:reverse;}
+.sp:nth-child(3){animation-delay:1.1s;}
+@keyframes sparkle{
+  0%,100%{transform:scale(1) rotate(0);}
+  50%    {transform:scale(1.4) rotate(18deg);}
+}
+.btn-next{
+  padding:15px 44px;
+  background:linear-gradient(135deg,var(--rose) 0%,var(--rose2) 100%);
+  color:#fff;border:none;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;letter-spacing:.4px;
+  box-shadow:0 8px 26px rgba(232,81,110,.38);
+  transition:transform .22s,box-shadow .22s;
+}
+.btn-next:hover {transform:translateY(-4px) scale(1.04);box-shadow:0 16px 34px rgba(232,81,110,.5);}
+.btn-next:active{transform:translateY(0);}
+
+/* ══════════════════════════════════════════
+   PAGE 3 — SHE IS
+══════════════════════════════════════════ */
+#p3{
+  background:linear-gradient(155deg,#fce4ec 0%,#ffe0e9 50%,#ffd4e0 100%);
+  align-items:flex-start;padding-top:36px;padding-bottom:52px;
+}
+.sheis-shell{max-width:480px;width:100%;}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,5.5vw,32px);
+  font-weight:700;color:var(--ink);
+  text-align:center;margin-bottom:6px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.sec-sub{
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:14px;
+  color:var(--rose2);margin-bottom:24px;
+}
+
+.she-card{
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(8px);
+  border-radius:16px;padding:16px 19px;margin-bottom:11px;
+  display:flex;align-items:flex-start;gap:13px;
+  box-shadow:0 4px 14px rgba(232,81,110,.09);
+  opacity:0;transform:translateX(-28px);
+  transition:transform .5s ease,opacity .5s ease,box-shadow .3s;
+  border-left:3px solid transparent;
+}
+.she-card.in{opacity:1;transform:translateX(0);}
+.she-card:hover{
+  box-shadow:0 8px 22px rgba(232,81,110,.2);
+  transform:translateX(6px);
+  border-left-color:var(--rose);
+}
+.s-ico{font-size:20px;flex-shrink:0;padding-top:2px;}
+.s-txt{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15.5px;color:#4a2030;
+  line-height:1.6;font-style:italic;
+}
+.s-txt b{font-style:normal;color:var(--rose);font-weight:700;}
+
+/* ══════════════════════════════════════════
+   PAGE 4 — WHY YOU MATTER
+══════════════════════════════════════════ */
+#p4{
+  background:linear-gradient(155deg,#ffe4ec 0%,#ffdae6 50%,#ffccd8 100%);
+  align-items:flex-start;padding-top:36px;padding-bottom:52px;
+}
+.reasons-shell{max-width:480px;width:100%;}
+.r-row{
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(8px);
+  border-radius:16px;padding:16px 19px;margin-bottom:11px;
+  display:flex;align-items:flex-start;gap:13px;
+  box-shadow:0 4px 14px rgba(232,81,110,.09);
+  opacity:0;transform:translateX(-28px);
+  transition:transform .5s ease,opacity .5s ease,box-shadow .3s;
+  border-left:3px solid transparent;
+}
+.r-row.in{opacity:1;transform:translateX(0);}
+.r-row:hover{
+  box-shadow:0 8px 22px rgba(232,81,110,.2);
+  transform:translateX(6px);
+  border-left-color:var(--rose);
+}
+.r-ico{font-size:20px;flex-shrink:0;padding-top:2px;}
+.r-txt{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15.5px;color:#4a2030;
+  line-height:1.6;font-style:italic;
+}
+.r-txt b{font-style:normal;color:var(--rose);font-weight:700;}
+
+/* ══════════════════════════════════════════
+   PAGE 5 — GALLERY
+══════════════════════════════════════════ */
+#p5{
+  background:linear-gradient(155deg,#fff5f8 0%,#fce4ec 55%,#ffd4e0 100%);
+  align-items:flex-start;padding-top:36px;padding-bottom:52px;
+}
+.gal-shell{max-width:440px;width:100%;}
+.gal-sub{
+  text-align:center;font-size:13.5px;
+  color:var(--rose);margin-top:4px;margin-bottom:20px;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+}
+.photo-stack{display:flex;flex-direction:column;gap:13px;margin-bottom:24px;}
+
+.photo-card{
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 8px 26px rgba(232,81,110,.17);
+  position:relative;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;
+  cursor:pointer;
+}
+.photo-card:hover{transform:scale(1.025) rotate(-.4deg);box-shadow:0 16px 38px rgba(232,81,110,.27);}
+
+/* ── Image slot — replace .photo-ph with <img> ── */
+.photo-ph{
+  width:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:54px;
+  /* default height — change per card below */
+  height:210px;
+}
+
+.photo-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.52) 100%);
+  display:flex;align-items:flex-end;padding:15px;
+  pointer-events:none;
+}
+.photo-cap{
+  font-family:'Dancing Script',cursive;
+  color:#fff;font-size:14px;
+  text-shadow:0 1px 5px rgba(0,0,0,.65);
+  line-height:1.4;
+}
+
+/* ══════════════════════════════════════════
+   PAGE 6 — LETTER
+══════════════════════════════════════════ */
+#p6{background:linear-gradient(155deg,#fce4ec 0%,#ffe8f0 55%,#ffd6e4 100%);}
+.letter-shell{max-width:500px;width:100%;}
+.letter-card{
+  background:var(--white);
+  backdrop-filter:blur(16px);
+  border-radius:24px;padding:38px 32px;
+  box-shadow:0 16px 50px rgba(232,81,110,.17);
+  text-align:center;
+  border:1px solid rgba(255,255,255,.92);
+  position:relative;overflow:hidden;
+}
+.letter-card::before{
+  content:'♡';position:absolute;
+  top:-22px;right:-22px;
+  font-size:130px;color:rgba(232,81,110,.055);
+  pointer-events:none;
+}
+.letter-card::after{
+  content:'♡';position:absolute;
+  bottom:-22px;left:-22px;
+  font-size:100px;color:rgba(232,81,110,.04);
+  pointer-events:none;
+}
+.letter-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;color:var(--ink);
+  margin-bottom:18px;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.letter-body{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16.5px;color:#5a2535;
+  line-height:2;font-style:italic;
+  margin-bottom:24px;
+  text-align:left;
+}
+.letter-body b{font-style:normal;color:var(--rose);font-weight:700;}
+.letter-sig{
+  font-family:'Dancing Script',cursive;
+  color:var(--rose);font-size:20px;
+  margin-bottom:26px;text-align:right;
+}
+
+/* ══════════════════════════════════════════
+   PAGE 7 — PROPOSAL
+══════════════════════════════════════════ */
+#p7{
+  background:radial-gradient(ellipse at 50% 42%,#1e0816 0%,#000 68%);
+  overflow:hidden;
+}
+.stars-bg{position:absolute;inset:0;pointer-events:none;z-index:0;}
+.star{
+  position:absolute;border-radius:50%;background:#fff;
+  animation:twinkle ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.18;transform:scale(1);}
+  50%    {opacity:1;  transform:scale(2.2);}
+}
+.prop-shell{text-align:center;max-width:560px;position:relative;z-index:2;}
+
+.ring-drop{
+  font-size:78px;display:block;margin-bottom:6px;
+  animation:ringIn .85s cubic-bezier(.34,1.56,.64,1) .2s both,
+            ringGlow 2s ease-in-out 1.4s infinite alternate;
+}
+@keyframes ringIn{
+  from{transform:translateY(-70px) rotate(-22deg) scale(0);opacity:0;}
+  to  {transform:translateY(0) rotate(0) scale(1);opacity:1;}
+}
+@keyframes ringGlow{
+  from{filter:drop-shadow(0 0 8px rgba(240,192,96,.5));}
+  to  {filter:drop-shadow(0 0 28px rgba(240,192,96,1));}
+}
+.prop-name{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(16px,4vw,22px);
+  color:rgba(255,255,255,.55);
+  margin-bottom:4px;
+  animation:fadeUp 1s ease .6s both;
+}
+.prop-q{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,5vw,36px);font-weight:700;
+  color:var(--gold);margin:14px 0 12px;line-height:1.35;
+  animation:fadeUp 1s ease .85s both;
+}
+.prop-sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:16px;color:rgba(255,255,255,.7);
+  margin-bottom:36px;line-height:1.7;
+  animation:fadeUp 1s ease 1.1s both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to  {opacity:1;transform:translateY(0);}
+}
+.ans-row{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 1s ease 1.4s both;
+}
+.btn-yes{
+  padding:16px 40px;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);
+  color:#2a1200;border:none;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:17px;font-weight:800;
+  cursor:pointer;letter-spacing:.4px;
+  box-shadow:0 8px 30px rgba(240,192,96,.48);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-yes:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 16px 42px rgba(240,192,96,.72);}
+.btn-no{
+  padding:16px 40px;
+  background:rgba(255,255,255,.09);color:rgba(255,255,255,.5);
+  border:1px solid rgba(255,255,255,.18);border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:17px;font-weight:500;
+  cursor:pointer;transition:all .3s;
+}
+
+/* ══════════════════════════════════════════
+   PAGE 8 — YES CELEBRATION
+══════════════════════════════════════════ */
+#p8{background:radial-gradient(ellipse at center,#1e0816 0%,#000 62%);}
+.yes-shell{text-align:center;z-index:2;max-width:500px;position:relative;}
+.yes-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(64px,18vw,112px);font-weight:700;
+  background:linear-gradient(135deg,var(--gold) 0%,#ff6b9d 50%,var(--gold) 100%);
+  background-size:200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:yesPop .75s cubic-bezier(.34,1.56,.64,1) both,
+            shimmer 3s linear 1s infinite;
+}
+@keyframes yesPop  {from{transform:scale(0) rotate(-12deg);}to{transform:scale(1) rotate(0);}}
+@keyframes shimmer {0%{background-position:0%}50%{background-position:100%}100%{background-position:0%}}
+.yes-sandhi{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(22px,6vw,34px);
+  color:rgba(255,255,255,.85);margin:14px 0 6px;
+}
+.yes-msg{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:17px;color:rgba(255,255,255,.7);
+  margin-bottom:6px;line-height:1.7;
+}
+.yes-sub{
+  font-family:'Nunito',sans-serif;
+  font-size:13px;color:rgba(255,255,255,.35);margin-bottom:28px;
+}
+.hearts-burst{font-size:28px;letter-spacing:7px;animation:burst .6s ease .4s both;}
+@keyframes burst{from{opacity:0;transform:scale(0);}to{opacity:1;transform:scale(1);}}
+
+/* ══════════════════════════════════════════
+   PROGRESS DOTS
+══════════════════════════════════════════ */
+#prog{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  display:flex;gap:7px;z-index:100;
+}
+.dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(232,81,110,.22);
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+}
+.dot.on{
+  background:var(--rose);transform:scale(1.6);
+  box-shadow:0 0 8px rgba(232,81,110,.6);
+}
+
+/* ══════════════════════════════════════════
+   VALENTINE RIBBON
+══════════════════════════════════════════ */
+#vrib{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--rose),var(--rose2));
+  color:#fff;padding:5px 20px;border-radius:50px;
+  font-size:11px;font-weight:700;letter-spacing:1.2px;
+  box-shadow:0 4px 14px rgba(232,81,110,.38);
+  z-index:200;text-transform:uppercase;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s;white-space:nowrap;
+}
+#vrib.show{opacity:1;}
+
+/* ══════════════════════════════════════════
+   CONFETTI
+══════════════════════════════════════════ */
+.cp{
+  position:fixed;top:0;pointer-events:none;z-index:9996;
+  animation:cffall 3.2s ease-in both;border-radius:2px;
+}
+@keyframes cffall{
+  0%  {transform:translateY(-8px) rotate(0deg);opacity:1;}
+  100%{transform:translateY(110vh) rotate(740deg);opacity:0;}
+}
+
+/* ══════════════════════════════════════════
+   SCROLLABLE inner pages
+══════════════════════════════════════════ */
+#p3,#p4,#p5{overflow-y:auto;align-items:flex-start;}
+#p3::-webkit-scrollbar,#p4::-webkit-scrollbar,#p5::-webkit-scrollbar{width:3px;}
+#p3::-webkit-scrollbar-thumb,#p4::-webkit-scrollbar-thumb,#p5::-webkit-scrollbar-thumb{
+  background:rgba(232,81,110,.3);border-radius:2px;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:400px){
+  .lock-card{padding:30px 18px;}
+  .letter-card{padding:28px 18px;}
+  .btn-yes,.btn-no{padding:14px 26px;font-size:15px;}
+  .btn-next{padding:14px 36px;font-size:15px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Ribbon -->
+<div id="vrib">💕 Happy Valentine's Day, Sandhiya 💕</div>
+
+<!-- Hearts canvas -->
+<div id="hc"></div>
+
+<!-- Progress dots (7 pages) -->
+<div id="prog">
+  <div class="dot on" id="d1"></div>
+  <div class="dot" id="d2"></div>
+  <div class="dot" id="d3"></div>
+  <div class="dot" id="d4"></div>
+  <div class="dot" id="d5"></div>
+  <div class="dot" id="d6"></div>
+  <div class="dot" id="d7"></div>
+</div>
+
+<!-- ══════════ PAGE 1 — PASSWORD ══════════════ -->
+<div class="page active" id="p1">
+  <div class="lock-shell">
+    <span class="lock-ico">🔐</span>
+    <div class="lock-card">
+      <h2>ஒரு சின்ன ரகசியம்</h2>
+      <p class="sub">
+        இது ஒரே ஒரு பேருக்காக மட்டும் —<br>
+        <em>அவளுக்கு மட்டும் 💕</em>
+      </p>
+      <div class="pw-row">
+        <input type="password" id="pwIn"
+          placeholder="Magic word தெரிஞ்சா type பண்ணு ✨"
+          autocomplete="off">
+        <button class="eyebtn" id="eyeBtn" onclick="toggleEye()">👁️</button>
+      </div>
+      <div class="errtxt" id="errMsg">&nbsp;</div>
+      <button class="btn-rose" onclick="unlock()">திற 💝</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 2 — WELCOME ═══════════════ -->
+<div class="page" id="p2">
+  <div class="welcome-shell">
+    <p class="hey-name">— For you, Sandhiya —</p>
+    <h1 class="hey-line">HEY… ❤️<br>இது உனக்காக மட்டும்</h1>
+    <p class="hey-Tamil">
+      நான் இதை type பண்ணி, delete பண்ணி,<br>
+      மறுபடியும் type பண்ணி, மறுபடியும் delete பண்ணி…<br>
+      In the end — words போதல, so I built this 🥺
+    </p>
+    <div class="spark-row">
+      <span class="sp">✨</span>
+      <span class="sp">💕</span>
+      <span class="sp">✨</span>
+    </div>
+    <button class="btn-next" onclick="goTo(3)">மெதுவா படி 💖</button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 3 — SHE IS ════════════════ -->
+<div class="page" id="p3">
+  <div class="sheis-shell">
+    <h2 class="sec-title">🌸 Sandhiya — நீ யாரு?</h2>
+    <p class="sec-sub">நான் பாத்தது, feel பண்ணது, உண்மையிலேயே</p>
+
+    <div class="she-card" data-i="0">
+      <span class="s-ico">🌷</span>
+      <span class="s-txt">
+        Vellila <b>soft-a</b> theriyuvae — ஆனா உள்ளுக்குள்ள
+        ஒரு <b>fire இருக்கு</b>. அந்த combination தான்
+        உன்னை unique-a வச்சிருக்கு, Sandhiya.
+      </span>
+    </div>
+
+    <div class="she-card" data-i="1">
+      <span class="s-ico">🧠</span>
+      <span class="s-txt">
+        நீ <b>overthink பண்றே</b> — ஒவ்வொரு word-ஐயும்,
+        ஒவ்வொரு silence-ஐயும் analyze பண்றே.
+        But that brain of yours? அது உன்னோட superpower.
+        நான் அதை <b>love பண்றேன்</b>, fear பண்றதில்ல.
+      </span>
+    </div>
+
+    <div class="she-card" data-i="2">
+      <span class="s-ico">💪</span>
+      <span class="s-txt">
+        நீ <b>independent</b> — உன் decisions உன்னோட,
+        உன் life உன் கையில. But still, என் கூட இருக்கும் போது
+        nee ஒரு <b>baby மாதிரி</b> feel பண்றே —
+        அந்த trust-தான் என்னோட biggest honour.
+      </span>
+    </div>
+
+    <div class="she-card" data-i="3">
+      <span class="s-ico">😤</span>
+      <span class="s-txt">
+        Small mistake-ku nee <b>கோபப்படுவே</b> —
+        ஆனா அந்த anger-ல love இருக்கு, fear இல்ல.
+        I'd rather have your anger
+        than anyone else's <b>silence</b>, always.
+      </span>
+    </div>
+
+    <div class="she-card" data-i="4">
+      <span class="s-ico">🫂</span>
+      <span class="s-txt">
+        நீ <b>possessive</b> — என் மேல, என் time-மேல,
+        என் attention மேல. உனக்கு தெரியுமா?
+        That possessiveness is proof that
+        you love me with your <b>whole chest</b>. I hold it like gold. 💛
+      </span>
+    </div>
+
+    <div class="she-card" data-i="5">
+      <span class="s-ico">🌍</span>
+      <span class="s-txt">
+        உன் head-ல <b>future plans</b> இருக்கு —
+        நம்ம travel list, நம்ம home, நம்ம life together.
+        நான் அந்த plans எல்லாத்தையும் <b>seriously எடுக்கிறேன்</b>.
+        Every single one. 🗺️
+      </span>
+    </div>
+
+    <br>
+    <button class="btn-next" style="width:100%" onclick="goTo(4)">இன்னும் கொஞ்சம் → 💕</button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 4 — WHY YOU MATTER ════════ -->
+<div class="page" id="p4">
+  <div class="reasons-shell">
+    <h2 class="sec-title">❤️ நீ என்னோட என்ன?</h2>
+    <p class="sec-sub">Just ஒரு girlfriend இல்ல — நீ என் எல்லாமே</p>
+
+    <div class="r-row" data-i="0">
+      <span class="r-ico">👩‍👦</span>
+      <span class="r-txt">
+        <b>Amma மாதிரி</b> — நான் tired-ஆ இருக்கும் போது,
+        "I'll take care of you, my baby" nu சொன்னே.
+        No one on earth has ever said that to me
+        the way you did, Sandhiya. 🥺
+      </span>
+    </div>
+
+    <div class="r-row" data-i="1">
+      <span class="r-ico">👶</span>
+      <span class="r-txt">
+        <b>Baby மாதிரி</b> — என்னோட கூட silly-ஆ இருக்கே,
+        எனக்காக மட்டும் அந்த soft side காட்டுவே.
+        That version of you? <b>என் alone-கு மட்டும்</b>. ❤️
+      </span>
+    </div>
+
+    <div class="r-row" data-i="2">
+      <span class="r-ico">🤝</span>
+      <span class="r-txt">
+        <b>Best Friend மாதிரி</b> — என் worst days-ல,
+        என் embarrassing thoughts-ல, என் 3am nonsense-ல —
+        நீயே இருந்தே. Judge பண்ணல. <b>Just இருந்தே.</b>
+      </span>
+    </div>
+
+    <div class="r-row" data-i="3">
+      <span class="r-ico">💞</span>
+      <span class="r-txt">
+        <b>Lover மாதிரி</b> — ஒரு look-ல,
+        ஒரு "Mama" சொல்லுல என் heart stop ஆகுது.
+        உனக்கு தெரியுமா — அந்த ஒரு word-ல
+        <b>என் soul admire ஆச்சு</b> உன்னை. 🥹
+      </span>
+    </div>
+
+    <div class="r-row" data-i="4">
+      <span class="r-ico">💍</span>
+      <span class="r-txt">
+        <b>Wife-ஆ வரப்போற</b> — I see it so clearly.
+        Morning coffee, late night talks, fights that end in hugs,
+        travel plans that become memories.
+        <b>நான் ready, Sandhiya.</b>
+      </span>
+    </div>
+
+    <div class="r-row" data-i="5">
+      <span class="r-ico">🌬️</span>
+      <span class="r-txt">
+        <b>என் respiration</b> — நீ இல்லன்னா
+        இந்த life-ல air இல்லாத மாதிரி feel ஆகும்.
+        Literally — <b>நீதான் என் breath</b>, கண்ணம்மா.
+      </span>
+    </div>
+
+    <div class="r-row" data-i="6">
+      <span class="r-ico">👑</span>
+      <span class="r-txt">
+        <b>என் top-to-bottom owner நீதான்</b> —
+        Zero ego-வோட சொல்றேன்:
+        I am yours. Completely. Fully. Forever.
+        <b>ஒரே ஒரு Sandhiya-வுக்கு மட்டும்.</b> 💕
+      </span>
+    </div>
+
+    <br>
+    <button class="btn-next" style="width:100%" onclick="goTo(5)">நம்ம Photos 📸</button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 5 — GALLERY ═══════════════ -->
+<div class="page" id="p5">
+  <div class="gal-shell">
+    <h2 class="sec-title" style="margin-bottom:4px">📸 நாம்</h2>
+    <p class="gal-sub">💕 Photo-வை tap பண்ணு 💕</p>
+
+    <div class="photo-stack">
+
+      <!--
+      ═══════════════════════════════════════════════════
+      HOW TO ADD YOUR OWN PHOTOS:
+      ─────────────────────────────────────────────────
+      Replace the <div class="photo-ph"> line with:
+        <img src="your-photo.jpg"
+             style="width:100%; height:220px; object-fit:cover; display:block;">
+
+      Change height: 180px (short) | 220px (medium) | 300px (tall)
+      Put all photos in same folder as this HTML file.
+      ═══════════════════════════════════════════════════
+      -->
+
+      <!-- PHOTO 1 — Your couple moment -->
+      <div class="photo-card" onclick="tapCard(this)">
+        <div class="photo-ph"
+             style="height:220px;background:linear-gradient(135deg,#ffb3c6,#ff8fab)">
+          💑
+        </div>
+        <!-- Replace above div with:
+        <img src="couple1.jpg" style="width:100%;height:220px;object-fit:cover;display:block;"> -->
+        <div class="photo-overlay">
+          <span class="photo-cap">"இந்த moment-ல நான் realise பண்ணேன் — இவதான் என்னோட ஆள் 💕"</span>
+        </div>
+      </div>
+
+      <!-- PHOTO 2 — Favourite memory -->
+      <div class="photo-card" onclick="tapCard(this)">
+        <div class="photo-ph"
+             style="height:190px;background:linear-gradient(135deg,#ffd4e0,#ffb3c6)">
+          🌅
+        </div>
+        <!-- Replace above div with:
+        <img src="couple2.jpg" style="width:100%;height:190px;object-fit:cover;display:block;"> -->
+        <div class="photo-overlay">
+          <span class="photo-cap">"Distance இருந்தாலும், இந்த heart எப்பவும் உன்னோட கூட 🌍❤️"</span>
+        </div>
+      </div>
+
+      <!-- PHOTO 3 — Candid smile -->
+      <div class="photo-card" onclick="tapCard(this)">
+        <div class="photo-ph"
+             style="height:220px;background:linear-gradient(135deg,#ffccd5,#ffa0b4)">
+          🥰
+        </div>
+        <!-- Replace above div with:
+        <img src="couple3.jpg" style="width:100%;height:220px;object-fit:cover;display:block;"> -->
+        <div class="photo-overlay">
+          <span class="photo-cap">"உன் smile-க்கு camera-ஏ jealous ஆகும் 📷"</span>
+        </div>
+      </div>
+
+      <!-- PHOTO 4 — Future plans / travel -->
+      <div class="photo-card" onclick="tapCard(this)">
+        <div class="photo-ph"
+             style="height:190px;background:linear-gradient(135deg,#ffc2d4,#ff8fab)">
+          🗺️
+        </div>
+        <!-- Replace above div with:
+        <img src="couple4.jpg" style="width:100%;height:190px;object-fit:cover;display:block;"> -->
+        <div class="photo-overlay">
+          <span class="photo-cap">"நம்ம travel list start ஆகுது soon — உன்னோட கூட ✈️💕"</span>
+        </div>
+      </div>
+
+      <!-- PHOTO 5 — Simple everyday moment -->
+      <div class="photo-card" onclick="tapCard(this)">
+        <div class="photo-ph"
+             style="height:210px;background:linear-gradient(135deg,#ffb8cc,#ff7fa0)">
+          💫
+        </div>
+        <!-- Replace above div with:
+        <img src="couple5.jpg" style="width:100%;height:210px;object-fit:cover;display:block;"> -->
+        <div class="photo-overlay">
+          <span class="photo-cap">"En life-la best decision = நீ, Sandhiya 💍"</span>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="btn-next" style="width:100%" onclick="goTo(6)">ஒரு letter இருக்கு உனக்கு 💌</button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 6 — LETTER ════════════════ -->
+<div class="page" id="p6">
+  <div class="letter-shell">
+    <div class="letter-card">
+      <h2 class="letter-title">என் மனசு சொல்றது 💝</h2>
+      <p class="letter-body">
+        Sandhiya,<br><br>
+
+        நான் உன் past fix பண்ண முடியாது —
+        நீ வாழ்ந்தது, அனுபவிச்சது, வலிச்சது —
+        அதை எனக்கு தர முடியாது.<br><br>
+
+        But <b>இனி வரும் ஒவ்வொரு day-ஐயும்</b>
+        உன்னை queen மாதிரி, angel மாதிரி,
+        என்னோட baby மாதிரி வச்சுக்கணும்
+        — அது என்னோட promise.<br><br>
+
+        Distance இருக்கு நம்மளுக்கு இப்போ —
+        ஆனா நீ சொன்னே அன்னிக்கு:
+        <b>"Mama, I'm always there for you.
+        World-ல யாரும் இல்லன்னாலும்,
+        நான் இருக்கேன்."</b><br><br>
+
+        அந்த words என் soul-ல tattoo ஆச்சு, Sandhiya.<br><br>
+
+        நீ என் amma, என் baby, என் best friend,
+        என் lover, என் wife — <b>என் எல்லாமே நீதான்.</b><br><br>
+
+        Zero ego-வோட சொல்றேன் —
+        <b>நான் உன்னோட property. Complete-ஆ. Forever-ஆ.</b> 🥺
+      </p>
+      <div class="letter-sig">— Unnoda மட்டும், எப்பவும் 🌹</div>
+      <button class="btn-rose" onclick="goTo(7)">கடைசி page 💍</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 7 — PROPOSAL ═════════════ -->
+<div class="page" id="p7">
+  <div class="stars-bg" id="starsEl"></div>
+  <div class="prop-shell">
+    <span class="ring-drop">💍</span>
+    <p class="prop-name">Sandhiya… இந்த question உனக்கு மட்டும் —</p>
+    <h1 class="prop-q">
+      என்னோட forever ஆவியா?<br>
+      I Love You, Sandhiya 💍
+    </h1>
+    <p class="prop-sub">
+      Perfect story வேண்டாம் எனக்கு.<br>
+      உன்னோட story மட்டும் போதும் —<br>
+      <em>last page வரைக்கும். 💕</em>
+    </p>
+    <div class="ans-row">
+      <button class="btn-yes" onclick="sayYes()">ஆமா, எப்பவும் உன்னோட 💕</button>
+      <button class="btn-no" id="noBtn"
+        onmouseover="runAway(this)"
+        ontouchstart="runAway(this)">இல்ல…</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 8 — YES CELEBRATION ══════ -->
+<div class="page" id="p8">
+  <div class="yes-shell">
+    <div class="yes-big">ஆமா!</div>
+    <p class="yes-sandhi" style="font-family:'Dancing Script',cursive;font-size:28px;color:rgba(255,255,255,.8);margin:14px 0 8px;">
+      Sandhiya said YES 🥹
+    </p>
+    <p class="yes-msg">
+      இனி நம்ம story-க்கு<br>
+      ஒரு beautiful beginning — <em>forever together 💕</em>
+    </p>
+    <p class="yes-sub">Long distance இனி last — நாம் ஒரே இடத்துல, one life. ∞</p>
+    <div class="hearts-burst">💕 💍 💕 💘 💕</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+   JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+/* ── FLOATING HEARTS — bottom to top ───────────────── */
+const CHARS=['♥','♡','❤','💕','💗','💓','💞','♥','❤','♥'];
+const hc=document.getElementById('hc');
+
+function mkH(){
+  const h=document.createElement('div');
+  h.className='fh';
+  const ch=CHARS[Math.floor(Math.random()*CHARS.length)];
+  const sz=10+Math.random()*22;
+  const dur=5+Math.random()*9;
+  const del=Math.random()*4;
+  const lft=1+Math.random()*98;
+  const dx=(Math.random()-.5)*160;
+  const r=(Math.random()-.5)*55;
+  h.textContent=ch;
+  h.style.cssText=`
+    left:${lft}%;font-size:${sz}px;
+    color:hsl(${338+Math.random()*28},80%,${58+Math.random()*22}%);
+    --dx:${dx}px;--r:${r}deg;
+    animation-duration:${dur}s;animation-delay:${del}s;
+  `;
+  hc.appendChild(h);
+}
+// Seed 50 hearts on load for instant visual
+for(let i=0;i<50;i++) mkH();
+setInterval(mkH,550);
+// GC
+setInterval(()=>{if(hc.children.length>150) hc.removeChild(hc.children[0]);},2500);
+
+/* ── STARS ──────────────────────────────────────────── */
+const se=document.getElementById('starsEl');
+for(let i=0;i<90;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const sz=Math.random()<.15?3:Math.random()<.4?2:1.5;
+  s.style.cssText=`
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    width:${sz}px;height:${sz}px;
+    animation-duration:${1.3+Math.random()*3.2}s;
+    animation-delay:${Math.random()*4}s;
+    opacity:${.15+Math.random()*.6};
+  `;
+  se.appendChild(s);
+}
+
+/* ── NAVIGATION ─────────────────────────────────────── */
+let cur=1;
+const TOTAL=7;
+
+function goTo(n){
+  const pv=document.getElementById('p'+cur);
+  const nx=document.getElementById('p'+n);
+  if(!nx||n===cur) return;
+  pv.classList.add('out');pv.classList.remove('active');
+  setTimeout(()=>{
+    pv.classList.remove('out');
+    nx.classList.add('active');
+    cur=n;
+    updateDots();
+    if(n===3) reveal('.she-card');
+    if(n===4) reveal('.r-row');
+    const prog=document.getElementById('prog');
+    prog.style.opacity=(n>=7)?'0':'1';
+    const rb=document.getElementById('vrib');
+    (n>1&&n<8)?rb.classList.add('show'):rb.classList.remove('show');
+  },340);
+}
+
+function updateDots(){
+  for(let i=1;i<=TOTAL;i++){
+    const d=document.getElementById('d'+i);
+    if(d) d.classList.toggle('on',i===cur);
+  }
+}
+
+/* ── STAGGERED CARD REVEAL ──────────────────────────── */
+function reveal(sel){
+  document.querySelectorAll(sel).forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('in'),100+i*150);
+  });
+}
+
+/* ── PASSWORD ────────────────────────────────────────── */
+// Change these words to anything personal — her name, your nickname, etc.
+const WORDS=['sandhiya','love','mama','ours','forever','namma','always'];
+const pwIn=document.getElementById('pwIn');
+pwIn.addEventListener('keydown',e=>{if(e.key==='Enter') unlock();});
+
+function unlock(){
+  const v=pwIn.value.toLowerCase().trim();
+  const em=document.getElementById('errMsg');
+  if(WORDS.includes(v)){
+    em.innerHTML='&nbsp;';goTo(2);
+  } else {
+    em.textContent='🚫 Try again… think of us, Sandhiya 💕';
+    const c=document.querySelector('.lock-card');
+    let s=0;
+    const sh=setInterval(()=>{
+      c.style.transform=`translateX(${s%2===0?-9:9}px)`;
+      if(++s>5){clearInterval(sh);c.style.transform='';}
+    },65);
+  }
+}
+
+function toggleEye(){
+  const b=document.getElementById('eyeBtn');
+  if(pwIn.type==='password'){pwIn.type='text';b.textContent='🙈';}
+  else{pwIn.type='password';b.textContent='👁️';}
+}
+
+/* ── PHOTO TAP ───────────────────────────────────────── */
+function tapCard(el){
+  el.style.transform='scale(.94) rotate(1.2deg)';
+  setTimeout(()=>{el.style.transform='';},320);
+}
+
+/* ── RUN-AWAY "No" ───────────────────────────────────── */
+let noHits=0;
+function runAway(el){
+  noHits++;
+  const x=20+Math.random()*(window.innerWidth-160);
+  const y=20+Math.random()*(window.innerHeight-80);
+  el.style.cssText+=`position:fixed;left:${x}px;top:${y}px;z-index:500;transition:left .22s,top .22s;`;
+  const msgs=['இல்ல-னு சொல்ல முடியாது 😅','Again try பண்ணு…','Nee என்னால escape இல்ல 😂','Okay fine… ஆமா 🥹'];
+  if(noHits<=msgs.length) el.textContent=msgs[noHits-1];
+  if(noHits>=6){el.style.opacity='0';el.style.pointerEvents='none';}
+}
+
+/* ── SAY YES ─────────────────────────────────────────── */
+const COLS=['#e8516e','#f7829a','#f0c060','#a8edea','#ffccd5','#ffd700','#ff6b9d','#f7a030'];
+
+function sayYes(){
+  boom();
+  setTimeout(()=>{
+    document.getElementById('prog').style.display='none';
+    document.getElementById('vrib').classList.remove('show');
+    goTo(8);
+    for(let i=0;i<50;i++) mkH();
+  },650);
+}
+
+function boom(){
+  for(let i=0;i<110;i++){
+    const c=document.createElement('div');
+    c.className='cp';
+    c.style.cssText=`
+      left:${4+Math.random()*92}%;
+      background:${COLS[Math.floor(Math.random()*COLS.length)]};
+      width:${5+Math.random()*9}px;height:${9+Math.random()*12}px;
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      animation-delay:${Math.random()*1.5}s;
+      animation-duration:${2.2+Math.random()*2.5}s;
+    `;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+/* ── Valentine auto-ribbon ───────────────────────────── */
+const t=new Date();
+if(t.getMonth()===1&&t.getDate()===14)
+  document.getElementById('vrib').classList.add('show');
+</script>
+</body>
+</html>
