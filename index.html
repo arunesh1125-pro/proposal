@@ -481,6 +481,53 @@ body{
 }
 .hearts-burst{font-size:28px;letter-spacing:7px;animation:burst .6s ease .4s both;}
 @keyframes burst{from{opacity:0;transform:scale(0);}to{opacity:1;transform:scale(1);}}
+/* ── MUSIC BAR ───────────────────────────────── */
+.music-bar{
+  display:flex;align-items:center;gap:14px;
+  margin-top:28px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:50px;
+  padding:10px 20px;
+  animation:fadeUp 1s ease 1s both;
+}
+.music-btn{
+  background:none;border:none;
+  font-size:22px;cursor:pointer;
+  transition:transform .2s;
+  line-height:1;
+}
+.music-btn:hover{transform:scale(1.2);}
+.music-info{
+  display:flex;flex-direction:column;gap:5px;
+}
+.music-label{
+  font-family:'Nunito',sans-serif;
+  font-size:12px;color:rgba(255,255,255,.6);
+  letter-spacing:.5px;
+}
+/* Animated sound wave bars */
+.music-wave{
+  display:flex;align-items:center;gap:3px;height:18px;
+}
+.bar{
+  display:inline-block;
+  width:3px;border-radius:3px;
+  background:var(--rose2);
+  animation:waveDance .8s ease-in-out infinite;
+}
+.b1{height:6px; animation-delay:0s;}
+.b2{height:12px;animation-delay:.1s;}
+.b3{height:18px;animation-delay:.2s;}
+.b4{height:10px;animation-delay:.3s;}
+.b5{height:6px; animation-delay:.4s;}
+
+@keyframes waveDance{
+  0%,100%{transform:scaleY(1);}
+  50%    {transform:scaleY(.3);}
+}
+.bar.paused{animation-play-state:paused;}
 
 /* ══════════════════════════════════════════
    PROGRESS DOTS
@@ -777,10 +824,8 @@ body{
 
       <!-- PHOTO 1 — Your couple moment -->
       <div class="photo-card" onclick="tapCard(this)">
-        <div class="photo-ph"
-             style="height:220px;background:linear-gradient(135deg,#ffb3c6,#ff8fab)">
-          💑
-        </div>
+        <img src="photo1.jpg"
+        style="width:100%; height:220px; object-fit:cover; display:block;">
         <!-- Replace above div with:
         <img src="couple1.jpg" style="width:100%;height:220px;object-fit:cover;display:block;"> -->
         <div class="photo-overlay">
@@ -790,10 +835,8 @@ body{
 
       <!-- PHOTO 2 — Favourite memory -->
       <div class="photo-card" onclick="tapCard(this)">
-        <div class="photo-ph"
-             style="height:190px;background:linear-gradient(135deg,#ffd4e0,#ffb3c6)">
-          🌅
-        </div>
+       <img src="Photo2.jpg"
+        style="width:100%; height:220px; object-fit:cover; display:block;"> 
         <!-- Replace above div with:
         <img src="couple2.jpg" style="width:100%;height:190px;object-fit:cover;display:block;"> -->
         <div class="photo-overlay">
@@ -803,10 +846,8 @@ body{
 
       <!-- PHOTO 3 — Candid smile -->
       <div class="photo-card" onclick="tapCard(this)">
-        <div class="photo-ph"
-             style="height:220px;background:linear-gradient(135deg,#ffccd5,#ffa0b4)">
-          🥰
-        </div>
+       <img src="photo3.jpg"
+        style="width:100%; height:220px; object-fit:cover; display:block;"> 
         <!-- Replace above div with:
         <img src="couple3.jpg" style="width:100%;height:220px;object-fit:cover;display:block;"> -->
         <div class="photo-overlay">
@@ -816,10 +857,8 @@ body{
 
       <!-- PHOTO 4 — Future plans / travel -->
       <div class="photo-card" onclick="tapCard(this)">
-        <div class="photo-ph"
-             style="height:190px;background:linear-gradient(135deg,#ffc2d4,#ff8fab)">
-          🗺️
-        </div>
+        <img src="photo4.jpg"
+        style="width:100%; height:220px; object-fit:cover; display:block;">
         <!-- Replace above div with:
         <img src="couple4.jpg" style="width:100%;height:190px;object-fit:cover;display:block;"> -->
         <div class="photo-overlay">
@@ -829,10 +868,8 @@ body{
 
       <!-- PHOTO 5 — Simple everyday moment -->
       <div class="photo-card" onclick="tapCard(this)">
-        <div class="photo-ph"
-             style="height:210px;background:linear-gradient(135deg,#ffb8cc,#ff7fa0)">
-          💫
-        </div>
+        <img src="photo5.jpg"
+     style="width:100%; height:220px; object-fit:cover; display:block;">
         <!-- Replace above div with:
         <img src="couple5.jpg" style="width:100%;height:210px;object-fit:cover;display:block;"> -->
         <div class="photo-overlay">
@@ -909,17 +946,46 @@ body{
 
 <!-- ══════════ PAGE 8 — YES CELEBRATION ══════ -->
 <div class="page" id="p8">
+
+  <!-- ── AUDIO PLAYER ── -->
+  <audio id="yesSong" loop>
+    <source src="song.mp3" type="audio/mpeg">
+    <source src="song.ogg" type="audio/ogg">
+  </audio>
+
   <div class="yes-shell">
     <div class="yes-big">ஆமா!</div>
+
     <p class="yes-sandhi" style="font-family:'Dancing Script',cursive;font-size:28px;color:rgba(255,255,255,.8);margin:14px 0 8px;">
       Sandhiya said YES 🥹
     </p>
+
     <p class="yes-msg">
       இனி நம்ம story-க்கு<br>
       ஒரு beautiful beginning — <em>forever together 💕</em>
     </p>
+
     <p class="yes-sub">Long distance இனி last — நாம் ஒரே இடத்துல, one life. ∞</p>
+
     <div class="hearts-burst">💕 💍 💕 💘 💕</div>
+
+    <!-- ── MUSIC CONTROLS ── -->
+    <div class="music-bar" id="musicBar">
+      <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+        ⏸️
+      </button>
+      <div class="music-info">
+        <span class="music-label">🎵 உனக்காக மட்டும்...</span>
+        <div class="music-wave">
+          <span class="bar b1"></span>
+          <span class="bar b2"></span>
+          <span class="bar b3"></span>
+          <span class="bar b4"></span>
+          <span class="bar b5"></span>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -1065,6 +1131,8 @@ function sayYes(){
     document.getElementById('vrib').classList.remove('show');
     goTo(8);
     for(let i=0;i<50;i++) mkH();
+    // ── Play song after page transition ──
+    setTimeout(playYesSong, 600);
   },650);
 }
 
@@ -1086,6 +1154,38 @@ function boom(){
 }
 
 /* ── Valentine auto-ribbon ───────────────────────────── */
+/* ── MUSIC PLAYER ────────────────────────────────────── */
+function playYesSong(){
+  const audio = document.getElementById('yesSong');
+  if(audio){
+    audio.volume = 0;
+    audio.play().catch(()=>{});
+    // Fade in volume smoothly over 2 seconds
+    let vol = 0;
+    const fadeIn = setInterval(()=>{
+      vol += 0.05;
+      if(vol >= 0.85){ audio.volume = 0.85; clearInterval(fadeIn); }
+      else { audio.volume = vol; }
+    }, 100);
+    // Show music bar with animation
+    document.getElementById('musicBar').style.opacity = '1';
+  }
+}
+
+function toggleMusic(){
+  const audio  = document.getElementById('yesSong');
+  const btn    = document.getElementById('musicBtn');
+  const bars   = document.querySelectorAll('.bar');
+  if(audio.paused){
+    audio.play();
+    btn.textContent = '⏸️';
+    bars.forEach(b => b.classList.remove('paused'));
+  } else {
+    audio.pause();
+    btn.textContent = '▶️';
+    bars.forEach(b => b.classList.add('paused'));
+  }
+}
 const t=new Date();
 if(t.getMonth()===1&&t.getDate()===14)
   document.getElementById('vrib').classList.add('show');
